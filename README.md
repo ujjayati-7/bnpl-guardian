@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BNPL Guardian 🛡️
 
-## Getting Started
+**Real-time credit assessment and debt-stacking prevention for the flash-sale economy.**
 
-First, run the development server:
+🔗 **Live Demo:** [Insert your Vercel link here]  
+📹 **Demo Video:** [Optional: Insert a 60-second Loom link showing the Flash Sale simulator and "What If" tool]
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🚀 Overview
+Buy Now, Pay Later (BNPL) services are booming, but they often lead to "debt-stacking," where consumers take on multiple loans across different platforms, exceeding their repayment capacity. BNPL Guardian solves this by providing a dual-sided platform:
+1. **For Lenders:** A real-time risk assessment engine that instantly evaluates loan applications during high-traffic flash sales, flagging high-risk debt-stackers.
+2. **For Consumers:** A "Financial Wellness Hub" with a "What If?" AI simulator that predicts how a new loan will impact their financial health *before* they borrow.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ✨ Key Features
+- ⚡ **Sub-second AI Risk Scoring:** Uses Groq API (Llama/GPT-OSS) to analyze income, existing debts, and payment history in real-time.
+- 🛡️ **Debt-Stacking Detection:** Automatically flags applicants with >3 active BNPL plans or >50% debt-to-income ratios.
+- 🔮 **"What If?" Simulator:** An interactive consumer tool that simulates new loan impacts on financial health scores.
+- 🎨 **Premium Fintech UI:** Built with Next.js, Tailwind CSS, and Framer Motion, featuring glassmorphism, dark mode, and 60fps animations.
+- 🔒 **Enterprise-Grade Security:** All AI processing happens securely on the server via Next.js API routes, with strict Zod schema validation.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠️ Tech Stack
+- **Frontend:** Next.js 15, React, Tailwind CSS, Framer Motion, Lucide React
+- **Backend:** Next.js API Routes, Groq SDK, Zod (Data Validation)
+- **Deployment:** Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🏃 How to Run Locally
+1. Clone the repository: `git clone https://github.com/your-username/bnpl-guardian.git`
+2. Install dependencies: `npm install`
+3. Create a `.env.local` file in the root directory and add your Groq API key:  
+   `GROQ_API_KEY=your_groq_api_key_here`
+4. Run the development server: `npm run dev`
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 💡 Lessons Learned
+- **Prompt Engineering for Structured Data:** Learned how to force the LLM to output strict, predictable JSON using system prompts and Zod validation, which is critical for production fintech applications.
+- **Handling Hydration Mismatches:** Resolved Next.js SSR/CSR mismatches by moving client-side random generation (like animated background dots) into `useEffect` hooks.
+- **API Model Agility:** Adapted quickly to Groq's free-tier model changes, ensuring the app remains cost-effective and highly performant.
